@@ -1,0 +1,91 @@
+{
+  "permissions": {
+    "allow": ["Read(~/.claude)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "tool == \"Bash\" && tool_input.command matches \"npm run dev|npm run start|npm start|php artisan serve|flutter run|yarn dev|yarn start\"",
+        "hooks": [{
+          "type": "command",
+          "command": "echo '❌ BLOCKED: Dev/serve/run commands are not allowed. User runs these manually in separate terminal.' && exit 1"
+        }],
+        "description": "Block dev server commands - user runs manually"
+      },
+      {
+        "matcher": "tool == \"Bash\" && tool_input.command matches \"npm run build|flutter build|php artisan optimize|composer dump-autoload\"",
+        "hooks": [{
+          "type": "command",
+          "command": "echo '⚠️ BLOCKED: Build commands not allowed unless explicitly requested.' && exit 1"
+        }],
+        "description": "Block build commands - user runs manually"
+      },
+      {
+        "matcher": "tool == \"Bash\" && tool_input.command matches \"^git push\"",
+        "hooks": [{
+          "type": "command",
+          "command": "echo '🛑 REVIEW REQUIRED: git push needs explicit user approval. Show changes first.' && exit 1"
+        }],
+        "description": "Block git push - requires user approval"
+      },
+      {
+        "matcher": "tool == \"Bash\" && tool_input.command matches \"^git commit\"",
+        "hooks": [{
+          "type": "command",
+          "command": "echo '🛑 REVIEW REQUIRED: git commit needs explicit user approval. Show staged files first.' && exit 1"
+        }],
+        "description": "Block git commit - requires user approval"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "tool == \"Edit\" && tool_input.file_path matches \"\\.php$\"",
+        "hooks": [{
+          "type": "command",
+          "command": "./vendor/bin/pint \"$CLAUDE_TOOL_INPUT_file_path\" 2>/dev/null || true"
+        }],
+        "description": "Auto-format PHP with Pint"
+      },
+      {
+        "matcher": "tool == \"Edit\" && tool_input.file_path matches \"\\.dart$\"",
+        "hooks": [{
+          "type": "command",
+          "command": "dart format \"$CLAUDE_TOOL_INPUT_file_path\" 2>/dev/null || true"
+        }],
+        "description": "Auto-format Dart"
+      },
+      {
+        "matcher": "tool == \"Edit\" && tool_input.file_path matches \"\\.php$\"",
+        "hooks": [{
+          "type": "command",
+          "command": "grep -n 'dd(\\|dump(\\|var_dump(' \"$CLAUDE_TOOL_INPUT_file_path\" 2>/dev/null && echo '⚠️ WARNING: Debug statement found in PHP file' || true"
+        }],
+        "description": "Warn on PHP debug statements"
+      },
+      {
+        "matcher": "tool == \"Edit\" && tool_input.file_path matches \"\\.dart$\"",
+        "hooks": [{
+          "type": "command",
+          "command": "grep -n 'print(' \"$CLAUDE_TOOL_INPUT_file_path\" 2>/dev/null && echo '⚠️ WARNING: Print statement found in Dart file' || true"
+        }],
+        "description": "Warn on Dart print statements"
+      },
+      {
+        "matcher": "tool == \"Write\" && tool_input.file_path matches \"\\.php$\"",
+        "hooks": [{
+          "type": "command",
+          "command": "./vendor/bin/pint \"$CLAUDE_TOOL_INPUT_file_path\" 2>/dev/null || true"
+        }],
+        "description": "Auto-format new PHP files with Pint"
+      },
+      {
+        "matcher": "tool == \"Write\" && tool_input.file_path matches \"\\.dart$\"",
+        "hooks": [{
+          "type": "command",
+          "command": "dart format \"$CLAUDE_TOOL_INPUT_file_path\" 2>/dev/null || true"
+        }],
+        "description": "Auto-format new Dart files"
+      }
+    ]
+  }
+}

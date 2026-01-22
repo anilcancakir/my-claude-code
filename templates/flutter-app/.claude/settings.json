@@ -1,0 +1,21 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "tool == \"Edit\" && tool_input.file_path matches \"\\.dart$\"",
+        "hooks": [{"type": "command", "command": "dart format \"$CLAUDE_TOOL_INPUT_file_path\" 2>/dev/null || true"}],
+        "description": "Auto-format Dart files"
+      },
+      {
+        "matcher": "tool == \"Edit\" && tool_input.file_path matches \"\\.dart$\"",
+        "hooks": [{"type": "command", "command": "grep -n 'print(' \"$CLAUDE_TOOL_INPUT_file_path\" 2>/dev/null && echo '⚠️ WARNING: Print statement found in Dart file' || true"}],
+        "description": "Warn on Dart print statements"
+      },
+      {
+        "matcher": "tool == \"Write\" && tool_input.file_path matches \"\\.dart$\"",
+        "hooks": [{"type": "command", "command": "dart format \"$CLAUDE_TOOL_INPUT_file_path\" 2>/dev/null || true"}],
+        "description": "Auto-format new Dart files"
+      }
+    ]
+  }
+}
