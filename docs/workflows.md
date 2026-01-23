@@ -9,9 +9,9 @@ Detailed workflows for common development scenarios.
 ```
 1. Create project directory
 2. Initialize framework (Laravel/Flutter)
-3. /project-guide  → Creates PROJECT.md
-4. /brand-guide    → Creates BRAND.md (if UI project)
-5. /claude-init    → Creates CLAUDE.md + hooks
+3. /project-guide  -> Creates PROJECT.md
+4. /brand-guide    -> Creates BRAND.md (if UI project)
+5. /claude-init    -> Creates CLAUDE.md + hooks
 6. Start development
 ```
 
@@ -83,12 +83,12 @@ claude
 ### Standard Flow (TDD)
 
 ```
-1. /plan [feature]           → Get implementation plan
+1. /plan [feature]           -> Get implementation plan
 2. Review and approve plan
-3. /tdd [feature]            → Start TDD workflow
-4. Claude writes tests       → RED phase
-5. Claude implements         → GREEN phase
-6. Claude refactors          → REFACTOR phase
+3. /tdd [feature]            -> Start TDD workflow
+4. Claude writes tests       -> RED phase
+5. Claude implements         -> GREEN phase
+6. Claude refactors          -> REFACTOR phase
 7. Review changes
 8. Approve commit
 ```
@@ -202,9 +202,9 @@ None found.
   - Fix: Use specific $fillable in FormRequest
 
 ### Passed Checks
-- ✅ CSRF protection enabled
-- ✅ No SQL injection vulnerabilities
-- ✅ Input validation present
+- CSRF protection enabled
+- No SQL injection vulnerabilities
+- Input validation present
 
 User: Fix the high priority issue
 
@@ -271,18 +271,18 @@ Claude: [Runs comprehensive audit]
 ## Pre-Deployment Security Checklist
 
 ### Environment
-- ✅ APP_DEBUG=false verified
-- ✅ APP_ENV=production
-- ⚠️ HTTPS not enforced in routes
+- APP_DEBUG=false verified
+- APP_ENV=production
+- [WARNING] HTTPS not enforced in routes
 
 ### Code
-- ✅ No debug statements
-- ✅ No hardcoded credentials
-- ✅ All routes have middleware
+- No debug statements
+- No hardcoded credentials
+- All routes have middleware
 
 ### Dependencies
-- ✅ composer audit: 0 vulnerabilities
-- ⚠️ npm audit: 2 moderate vulnerabilities
+- composer audit: 0 vulnerabilities
+- [WARNING] npm audit: 2 moderate vulnerabilities
 
 ### Actions Required
 1. Add HTTPS redirect middleware
@@ -377,6 +377,42 @@ Claude: [Creates summary]
 3. Add authorization
 ```
 
+### Using /handoff for Session Continuity
+
+```
+User: /handoff
+
+Claude: [Creates HANDOFF.md]
+
+# Payment Integration - Handoff Document
+
+## Goal
+Integrate Stripe payment processing for subscriptions.
+
+## Current Progress
+- Stripe SDK installed and configured
+- PaymentService skeleton created
+- Webhook endpoint partially implemented
+
+## What Worked
+- Using Stripe Checkout for payment flow
+- Storing Stripe customer ID on User model
+
+## What Didn't Work
+- Direct charge API too complex for subscriptions
+- Inline payment form had CORS issues
+
+## Next Steps
+1. Complete webhook handler for subscription events
+2. Add subscription model and migration
+3. Implement cancel/resume functionality
+
+---
+
+Tomorrow, start with:
+> HANDOFF.md
+```
+
 ### Resuming Work
 
 When returning to continue:
@@ -384,7 +420,7 @@ When returning to continue:
 ```
 User: Continue with the order management feature
 
-Claude: [Reads memory MCP, loads context]
+Claude: [Reads context]
 
 Based on previous session, we were working on OrderController.
 Remaining tasks:
@@ -425,237 +461,54 @@ Claude:
 
 ---
 
-## Context Management Workflows
+## Context Management
 
 ### Understanding Context
 
-Claude Code has a 200k token context window:
-- ~45k reserved for auto-compaction
-- ~10% used by system prompt, tools, memory
-- Remaining available for conversation
-
-**Problem:** Long sessions fill context, causing:
+Claude Code has a limited context window. Long sessions can fill context, causing:
 - Auto-compaction at bad times
 - Lost context mid-task
 - Slower responses
 
-**Solution:** Strategic context management.
+**Solution:** Strategic context management with `/handoff` and `/compact`.
 
 ---
 
-### Session Branching (Clone)
-
-When you want to try a different approach without losing progress:
-
-```
-1. Working on feature
-2. Reach decision point with multiple approaches
-3. /clone                          → Clone current session
-4. Continue with risky approach
-5. If fails, use 'claude -r' to return to clone point
-```
-
-### Example: Trying Alternative Architecture
-
-```
-User: I want to try implementing this with event sourcing instead
-
-Claude: This is a significant change. Let me clone first.
-
-/clone
-
-[Clones conversation]
-
-Ready. Now I'll implement with event sourcing.
-If this doesn't work, you can return to the original
-with 'claude -r' and select the non-cloned version.
-```
-
----
-
-### Context Reduction (Half-Clone)
-
-When session is long but recent work is valuable:
-
-```
-1. Long session with lots of exploration
-2. Context filling up
-3. /half-clone                     → Keep only recent half
-4. Continue with fresh context
-5. Recent work preserved
-```
-
-### Example: Long Debugging Session
-
-```
-User: We've been debugging for a while, context is getting full
-
-Claude: Let me half-clone to preserve our recent progress.
-
-/half-clone
-
-[Keeps later half of conversation]
-
-Done. I've preserved our recent debugging work.
-The earlier exploration is discarded but our
-current findings are intact.
-```
-
----
-
-### Clean Handoff
+### Clean Handoff Workflow
 
 When stopping work or need fresh context with documentation:
 
 ```
 1. Work reaches stopping point
-2. /handoff                        → Create HANDOFF.md
+2. /handoff                        -> Create HANDOFF.md
 3. Review document
 4. Start fresh: > HANDOFF.md
 5. New session picks up context
 ```
 
-### Example: End of Day Handoff
-
-```
-User: I need to stop for today, create a handoff
-
-Claude:
-/handoff
-
-[Creates HANDOFF.md]
-
-# Payment Integration - Handoff Document
-
-## Goal
-Integrate Stripe payment processing for subscriptions.
-
-## Current Progress
-- Stripe SDK installed and configured
-- PaymentService skeleton created
-- Webhook endpoint partially implemented
-
-## What Worked
-- Using Stripe Checkout for payment flow
-- Storing Stripe customer ID on User model
-
-## What Didn't Work
-- Direct charge API too complex for subscriptions
-- Inline payment form had CORS issues
-
-## Next Steps
-1. Complete webhook handler for subscription events
-2. Add subscription model and migration
-3. Implement cancel/resume functionality
-
 ---
 
-Tomorrow, start with:
-> HANDOFF.md
-```
-
----
-
-### Pattern Learning
-
-When you solve a non-trivial problem worth remembering:
-
-```
-1. Solve complex issue
-2. /learn                          → Extract pattern
-3. Review extracted skill
-4. Confirm to save
-5. Skill available in future sessions
-```
-
-### Example: Extracting Debug Pattern
-
-```
-User: That was a tricky bug. Let's save this technique.
-
-/learn
-
-Claude: I'll extract this debugging pattern.
-
-[Reviews session]
-
-Found extractable pattern:
-
-# Laravel Sanctum 401 in Feature Tests
-
-**Problem:** Tests return 401 even with actingAs()
-
-**Solution:** Add Sanctum::actingAs() instead of regular actingAs()
-
-```php
-use Laravel\Sanctum\Sanctum;
-
-Sanctum::actingAs($user, ['*']);
-```
-
-**When to Use:** API tests with Sanctum authentication
-
-Save to ~/.claude/skills/learned/laravel-sanctum-test-auth.md?
-
-User: Yes
-
-[Saves skill]
-
-This pattern will be available in future sessions.
-```
-
----
-
-### Combined Workflow: Long Feature Development
+### Long Feature Development
 
 ```
 Phase 1: Planning (Day 1)
 ├── /plan payment integration
 ├── Exploration and research
 ├── Architecture decisions
-└── /handoff                       → Document plan
+└── /handoff                       -> Document plan
 
 Phase 2: Implementation (Day 2)
-├── > HANDOFF.md                   → Fresh start with context
+├── > HANDOFF.md                   -> Fresh start with context
 ├── Implement core features
-├── [50 tool calls] → Consider /compact
+├── Use /compact at break points
 ├── Continue implementation
-└── /handoff                       → Update progress
+└── /handoff                       -> Update progress
 
 Phase 3: Testing & Polish (Day 3)
-├── > HANDOFF.md                   → Fresh context
+├── > HANDOFF.md                   -> Fresh context
 ├── Write tests (/tdd)
-├── Bug found → /clone → Try fix
-├── Fix works → Continue
-├── /learn                         → Extract useful patterns
+├── Fix bugs
 └── Ready for review
-```
-
----
-
-### Context Management Decision Tree
-
-```
-┌─────────────────────────────────────────────────────────┐
-│           Need to manage context?                        │
-└─────────────────────┬───────────────────────────────────┘
-                      │
-        ┌─────────────┴─────────────┐
-        ▼                           ▼
-   Want to try              Need to reduce
-   different approach?      context usage?
-        │                           │
-        ▼                           │
-    /clone                   ┌──────┴──────┐
-                             ▼              ▼
-                        Recent work    Need to
-                        valuable?      document?
-                             │              │
-                             ▼              ▼
-                        /half-clone    /handoff
-                                           │
-                                           ▼
-                                   > HANDOFF.md
 ```
 
 ---
@@ -670,14 +523,6 @@ Phase 3: Testing & Polish (Day 3)
    - Better than /compact for preserving decisions
    - Creates permanent record
 
-3. **Clone Before Risky Changes**
-   - Easy rollback point
-   - No lost work
-
-4. **Extract Learnings**
-   - Run /learn after solving hard problems
-   - Build personal skill library
-
-5. **Monitor Context**
+3. **Monitor Context**
    - Watch context bar
    - Don't wait for auto-compact

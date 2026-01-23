@@ -1,6 +1,6 @@
 # Daily Usage Guide
 
-How to use everything-my-claude-code in your daily workflow.
+How to use my-claude-code in your daily workflow.
 
 ## Starting a Session
 
@@ -15,28 +15,6 @@ claude
 - Loads relevant skills based on file context
 - Applies golden rules
 - Uses MCP servers proactively
-
-## Model Selection
-
-Choose the right model for your task:
-
-| Task Type | Model | Why |
-|-----------|-------|-----|
-| Exploration/search | Haiku | Fast, cheap, good enough for finding files |
-| Simple edits | Haiku | Single-file changes, clear instructions |
-| Multi-file implementation | Sonnet | Best balance for coding |
-| Complex architecture | Opus | Deep reasoning needed |
-| PR reviews | Sonnet | Understands context, catches nuance |
-| Security analysis | Opus | Can't afford to miss vulnerabilities |
-| Writing docs | Haiku | Structure is simple |
-| Debugging complex bugs | Opus | Needs to hold entire system in mind |
-
-### Quick Reference
-- **Haiku**: Fast tasks, exploration, docs, simple edits
-- **Sonnet**: Most coding tasks, reviews, TDD workflow
-- **Opus**: Architecture, security, complex debugging
-
-See `~/.claude/rules/model-selection.md` for detailed guidelines.
 
 ## Common Workflows
 
@@ -137,12 +115,6 @@ Claude automatically uses context7 for documentation:
 How do I configure rate limiting in Laravel?
 ```
 
-### Knowledge Persistence (memory)
-Claude stores decisions in memory:
-```
-Remember: We decided to use UUIDs for all API resources
-```
-
 ### Research (firecrawl)
 Claude uses firecrawl for external research:
 ```
@@ -168,29 +140,6 @@ Claude will:
 3. Show staged files
 4. Wait for your approval
 5. Create commit after approval
-
-## Contexts
-
-### Development Mode (Default)
-- Active coding
-- TDD workflow
-- Linting enabled
-
-### Review Mode
-Activate with:
-```
-Switch to review mode
-```
-Or:
-```
-Review this code
-```
-
-### Research Mode
-Activate with:
-```
-Help me understand how authentication works in this codebase
-```
 
 ## Tips
 
@@ -235,6 +184,7 @@ Let Claude write tests first. Don't skip TDD unless necessary.
 | `/project-guide` | New project setup |
 | `/brand-guide` | UI project setup |
 | `/claude-init` | Initialize project config |
+| `/handoff` | Session continuity |
 
 ## Error Handling
 

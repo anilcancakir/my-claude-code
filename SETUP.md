@@ -19,7 +19,6 @@ cd my-claude-code
 # Backup and install
 [ -d ~/.claude ] && mv ~/.claude ~/.claude.backup.$(date +%Y%m%d)
 cp -r global/* ~/.claude/
-cp -r global/scripts ~/.claude/
 
 # Optional: Configure MCP servers
 cp mcp-config/claude.json ~/.claude.json
@@ -58,9 +57,7 @@ cp global/settings.json ~/.claude/
 cp -r global/agents ~/.claude/
 cp -r global/commands ~/.claude/
 cp -r global/rules ~/.claude/
-cp -r global/contexts ~/.claude/
 cp -r global/skills ~/.claude/
-cp -r global/scripts ~/.claude/
 ```
 
 ### Step 4: Configure MCP Servers (Optional)
@@ -80,9 +77,9 @@ source ~/.zshrc
 # Check files exist
 ls -la ~/.claude/
 ls ~/.claude/agents/     # Should show 4 agents
-ls ~/.claude/commands/   # Should show 11 commands
-ls ~/.claude/skills/     # Should show 12 skills
-ls ~/.claude/rules/      # Should show 7 rules
+ls ~/.claude/commands/   # Should show 8 commands
+ls ~/.claude/skills/     # Should show 11 skills
+ls ~/.claude/rules/      # Should show 4 rules
 
 # Start Claude Code
 cd /path/to/your/project
@@ -196,7 +193,7 @@ This will:
 │   ├── tdd-guide.md            # TDD workflow (Sonnet)
 │   ├── security-reviewer.md    # Security audit (Opus)
 │   └── doc-updater.md          # Documentation (Haiku)
-├── commands/                    # 11 slash commands
+├── commands/                    # 8 slash commands
 │   ├── project-guide.md        # Create PROJECT.md
 │   ├── brand-guide.md          # Create BRAND.md
 │   ├── claude-init.md          # Initialize project config
@@ -204,26 +201,13 @@ This will:
 │   ├── plan.md                 # Implementation planning
 │   ├── security-review.md      # Security audit
 │   ├── update-docs.md          # Update documentation
-│   ├── clone.md                # Clone conversation
-│   ├── half-clone.md           # Clone later half
-│   ├── handoff.md              # Create handoff document
-│   └── learn.md                # Extract patterns
-├── rules/                       # 7 rule files
+│   └── handoff.md              # Create handoff document
+├── rules/                       # 4 rule files
 │   ├── security.md             # OWASP + Laravel security
 │   ├── coding-style.md         # PHP 8.4+, Dart 3+, OOP
 │   ├── testing.md              # TDD default, 80% coverage
-│   ├── git-workflow.md         # Conventional commits
-│   ├── patterns.md             # Service-Repository, API format
-│   ├── auto-resources.md       # MCP/Skill auto-activation
-│   └── model-selection.md      # Task-based model guide
-├── contexts/                    # 3 context modes
-│   ├── dev.md                  # Development mode
-│   ├── review.md               # Code review mode
-│   └── research.md             # Research mode
-├── scripts/                     # Helper scripts
-│   ├── clone-conversation.sh   # Full conversation clone
-│   └── half-clone-conversation.sh  # Later half clone
-└── skills/                      # 12 domain skills
+│   └── patterns.md             # Service-Repository, API format
+└── skills/                      # 11 domain skills
     ├── laravel-api-architect/
     ├── laravel-fullstack/
     ├── laravel-infrastructure/
@@ -234,9 +218,7 @@ This will:
     ├── tailwindcss-design/
     ├── mobile-app-design-mastery/
     ├── project-initialization/
-    ├── continuous-learning/
-    ├── strategic-compact/
-    └── learned/                 # User-extracted patterns
+    └── strategic-compact/
 ```
 
 ### Project Directory
@@ -249,21 +231,6 @@ your-project/
 └── .claude/
     └── settings.json            # Project-specific hooks
 ```
-
-## Model Selection Reference
-
-Choose the right model for your task:
-
-| Task Type | Model | Rationale |
-|-----------|-------|-----------|
-| Exploration/search | Haiku | Fast, cheap, good enough for finding files |
-| Simple edits | Haiku | Single-file changes, clear instructions |
-| Multi-file implementation | Sonnet | Best balance for coding |
-| Complex architecture | Opus | Deep reasoning needed |
-| PR reviews | Sonnet | Understands context, catches nuance |
-| Security analysis | Opus | Can't afford to miss vulnerabilities |
-| Writing docs | Haiku | Structure is simple |
-| Debugging complex bugs | Opus | Needs to hold entire system in mind |
 
 ## Troubleshooting
 
@@ -298,7 +265,7 @@ Choose the right model for your task:
 
 3. Test MCP server manually:
    ```bash
-   npx -y @modelcontextprotocol/server-memory
+   npx -y @anthropics/mcp-server-memory
    ```
 
 ### Commands Not Showing
@@ -326,18 +293,6 @@ Choose the right model for your task:
    head -20 ~/.claude/skills/laravel-api-architect/SKILL.md
    ```
 
-### Clone Scripts Not Working
-
-1. Make scripts executable:
-   ```bash
-   chmod +x ~/.claude/scripts/*.sh
-   ```
-
-2. Check bash is available:
-   ```bash
-   which bash
-   ```
-
 ## Updating
 
 To update the configuration:
@@ -346,21 +301,16 @@ To update the configuration:
 cd /path/to/my-claude-code
 git pull
 
-# Re-copy updated files (preserves learned/ skills)
+# Re-copy updated files
 cp global/CLAUDE.md ~/.claude/
 cp global/settings.json ~/.claude/
 cp -r global/agents ~/.claude/
 cp -r global/commands ~/.claude/
 cp -r global/rules ~/.claude/
-cp -r global/contexts ~/.claude/
-cp -r global/scripts ~/.claude/
 
-# Update skills (preserving learned/)
+# Update skills
 for skill in global/skills/*/; do
-  skill_name=$(basename "$skill")
-  if [ "$skill_name" != "learned" ]; then
-    cp -r "$skill" ~/.claude/skills/
-  fi
+  cp -r "$skill" ~/.claude/skills/
 done
 ```
 
@@ -409,13 +359,3 @@ description: "Brief description for /help"
 
 # Command instructions here
 ```
-
-### Extract Patterns from Sessions
-
-Use `/learn` to extract reusable patterns:
-
-```bash
-/learn
-```
-
-This saves patterns to `~/.claude/skills/learned/` for future sessions.

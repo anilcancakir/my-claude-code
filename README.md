@@ -14,27 +14,15 @@ A comprehensive setup system with specialized agents, skills, commands, and rule
 
 ### Golden Rules (Always Enforced)
 - All code, comments, documentation in **English**
-- **TDD by default** (RED → GREEN → REFACTOR)
+- **TDD by default** (RED -> GREEN -> REFACTOR)
 - **PHPDoc/DartDoc** required for public APIs
 - **Linting** auto-runs (Pint for PHP, dart format for Dart)
 - **Git operations** require explicit user approval
 - **No auto-run** of dev/serve/build commands
 
-### Model Selection Guide
-| Task Type | Model | Why |
-|-----------|-------|-----|
-| Exploration/search | Haiku | Fast, cheap, good enough for finding files |
-| Simple edits | Haiku | Single-file changes, clear instructions |
-| Multi-file implementation | Sonnet | Best balance for coding |
-| Complex architecture | Opus | Deep reasoning needed |
-| PR reviews | Sonnet | Understands context, catches nuance |
-| Security analysis | Opus | Can't afford to miss vulnerabilities |
-| Writing docs | Haiku | Structure is simple |
-| Debugging complex bugs | Opus | Needs to hold entire system in mind |
-
 ## What's Included
 
-### Commands (11)
+### Commands (8)
 | Command | Purpose |
 |---------|---------|
 | `/project-guide` | Create PROJECT.md (project definition) |
@@ -44,10 +32,7 @@ A comprehensive setup system with specialized agents, skills, commands, and rule
 | `/plan` | Implementation planning |
 | `/security-review` | OWASP security audit |
 | `/update-docs` | Update API documentation |
-| `/clone` | Clone conversation for branching |
-| `/half-clone` | Clone later half (reduce context) |
 | `/handoff` | Create HANDOFF.md for session handoff |
-| `/learn` | Extract reusable patterns from session |
 
 ### Agents (4)
 | Agent | Model | Purpose |
@@ -57,7 +42,7 @@ A comprehensive setup system with specialized agents, skills, commands, and rule
 | `tdd-guide` | Sonnet | TDD workflow enforcement |
 | `doc-updater` | Haiku | PHPDoc/DartDoc generation |
 
-### Skills (12)
+### Skills (11)
 | Skill | Focus |
 |-------|-------|
 | `laravel-api-architect` | Service-Repository, API patterns, Sanctum/Passport |
@@ -70,27 +55,21 @@ A comprehensive setup system with specialized agents, skills, commands, and rule
 | `tailwindcss-design` | Tailwind implementation patterns |
 | `mobile-app-design-mastery` | Mobile Refactoring UI |
 | `project-initialization` | PROJECT.md, BRAND.md templates |
-| `continuous-learning` | Pattern extraction from sessions |
 | `strategic-compact` | Smart compaction suggestions |
 
-### Rules (7)
+### Rules (4)
 | Rule | Contents |
 |------|----------|
 | `security.md` | OWASP Top 10 + Laravel security |
 | `coding-style.md` | PHP 8.4+, Dart 3+, OOP, PHPDoc/DartDoc |
 | `testing.md` | TDD default, 80% coverage |
-| `git-workflow.md` | Conventional commits, approval required |
 | `patterns.md` | API response format, Service-Repository |
-| `auto-resources.md` | MCP and Skill auto-activation |
-| `model-selection.md` | Task-based model selection guide |
 
 ### MCP Servers
 | MCP | Purpose |
 |-----|---------|
 | `context7` | Documentation lookup |
-| `memory` | Knowledge graph persistence |
 | `firecrawl` | Web scraping, research |
-| `skillsmp` | Skills marketplace |
 | `sequential-thinking` | Complex reasoning |
 
 ## Quick Start
@@ -113,9 +92,6 @@ cd my-claude-code
 ```bash
 # Copy all configuration to ~/.claude/
 cp -r global/* ~/.claude/
-
-# Copy scripts directory
-cp -r global/scripts ~/.claude/
 ```
 
 ### 4. (Optional) Configure MCP Servers
@@ -166,15 +142,13 @@ my-claude-code/
 ├── README.md                    # This file
 ├── SETUP.md                     # Detailed installation guide
 │
-├── global/                      # → ~/.claude/
+├── global/                      # -> ~/.claude/
 │   ├── CLAUDE.md               # User-level config
 │   ├── settings.json           # Hooks (format, lint, git blocks)
 │   ├── agents/                 # 4 specialized agents
-│   ├── commands/               # 11 slash commands
-│   ├── skills/                 # 12 domain skills
-│   ├── rules/                  # 7 rule files
-│   ├── contexts/               # 3 context modes
-│   └── scripts/                # Clone/half-clone scripts
+│   ├── commands/               # 8 slash commands
+│   ├── skills/                 # 11 domain skills
+│   └── rules/                  # 4 rule files
 │
 ├── templates/                   # Project templates
 │   ├── laravel-api/
@@ -204,10 +178,8 @@ Manage long sessions effectively:
 
 | Command | Use Case |
 |---------|----------|
-| `/clone` | Try different approach without losing progress |
-| `/half-clone` | Reduce context while keeping recent work |
 | `/handoff` | Document state for fresh session |
-| `/learn` | Extract reusable patterns as skills |
+| `/compact` | Built-in: Summarize and free context |
 
 ## Updating
 

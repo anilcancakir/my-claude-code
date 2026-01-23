@@ -233,6 +233,37 @@ Update code documentation.
 
 ---
 
+### /handoff
+
+Create HANDOFF.md for session handoff to fresh agent.
+
+**Usage:**
+```
+/handoff
+```
+
+**What it does:**
+1. Checks for existing HANDOFF.md
+2. Reads existing if present
+3. Creates/updates document with:
+   - **Goal**: What we're trying to accomplish
+   - **Current Progress**: What's been done
+   - **What Worked**: Successful approaches
+   - **What Didn't Work**: Failed approaches (avoid repeating)
+   - **Next Steps**: Clear action items
+
+**Output:** `HANDOFF.md` in project root
+
+**Starting fresh with handoff:**
+```
+# Start new conversation
+> path/to/HANDOFF.md
+```
+
+**Use case:** Clean context handoff while preserving critical information.
+
+---
+
 ## Command Options
 
 ### Common Patterns
@@ -265,6 +296,7 @@ Update code documentation.
 | /plan | planner |
 | /security-review | security-reviewer |
 | /update-docs | doc-updater |
+| /handoff | (interactive, no agent) |
 
 ---
 
@@ -301,197 +333,29 @@ Start with TDD workflow:
 
 ---
 
-## Context Management Commands
-
-### /clone
-
-Clone the current conversation for branching.
-
-**Usage:**
-```
-/clone
-```
-
-**What it does:**
-1. Gets current session ID and project path
-2. Runs `clone-conversation.sh` script
-3. Creates new conversation with all messages
-4. Tags first message with `[CLONED <timestamp>]`
-5. Updates history.jsonl
-
-**After cloning:**
-- Use `claude -r` to see conversations
-- Look for `[CLONED Jan 7 14:30]` tag
-- Original and clone both available
-
-**Use case:** Try different approach without losing original thread.
-
----
-
-### /half-clone
-
-Clone only the later half of conversation to reduce context.
-
-**Usage:**
-```
-/half-clone
-```
-
-**What it does:**
-1. Gets current session ID
-2. Counts clean user messages
-3. Skips first half of conversation
-4. Clones remaining half with new UUIDs
-5. Tags with `[HALF-CLONE <timestamp>]`
-6. Halves token counts in usage data
-
-**After half-cloning:**
-- Use `claude -r` to see conversations
-- Look for `[HALF-CLONE Jan 7 14:30]` tag
-- Recent work preserved, old context discarded
-
-**Use case:** Long session with valuable recent work, need to free context.
-
----
+## Context Management
 
 ### /handoff
 
-Create HANDOFF.md for session handoff to fresh agent.
+Use `/handoff` to create a document for session continuity:
 
-**Usage:**
-```
-/handoff
-```
-
-**What it does:**
-1. Checks for existing HANDOFF.md
-2. Reads existing if present
-3. Creates/updates document with:
-   - **Goal**: What we're trying to accomplish
-   - **Current Progress**: What's been done
-   - **What Worked**: Successful approaches
-   - **What Didn't Work**: Failed approaches (avoid repeating)
-   - **Next Steps**: Clear action items
-
-**Output:** `HANDOFF.md` in project root
+**When to use:**
+- Stopping work mid-feature
+- Need fresh context with documentation
+- Handing off to another session
 
 **Starting fresh with handoff:**
-```
-# Start new conversation
-> path/to/HANDOFF.md
-```
-
-**Use case:** Clean context handoff while preserving critical information.
-
----
-
-### /learn
-
-Extract reusable patterns from session as skills.
-
-**Usage:**
-```
-/learn
-```
-
-**What it does:**
-1. Reviews current session
-2. Identifies extractable patterns:
-   - Error resolution patterns
-   - Debugging techniques
-   - Workarounds
-   - Project-specific conventions
-3. Drafts skill file
-4. Asks for confirmation
-5. Saves to `~/.claude/skills/learned/`
-
-**Pattern file format:**
-```markdown
-# [Pattern Name]
-
-**Extracted:** [Date]
-**Context:** [When this applies]
-
-## Problem
-[What problem this solves]
-
-## Solution
-[The technique/workaround]
-
-## Example
-[Code example]
-
-## When to Use
-[Trigger conditions]
-```
-
-**What NOT to extract:**
-- Simple typos
-- One-time fixes
-- External service issues
-
-**Use case:** Build personal skill library from session learnings.
-
----
-
-## Built-in Alternatives
-
-### Native Claude Code Commands
-
-| Built-in | Purpose |
-|----------|---------|
-| `/fork` | Fork session from within conversation |
-| `/compact` | Summarize and free context |
-| `--fork-session` | Fork with --resume or --continue |
-
-**Tip:** Add to `~/.zshrc` for shorter `--fs` alias:
 ```bash
-claude() {
-  local args=()
-  for arg in "$@"; do
-    if [[ "$arg" == "--fs" ]]; then
-      args+=("--fork-session")
-    else
-      args+=("$arg")
-    fi
-  done
-  command claude "${args[@]}"
-}
-```
-
----
-
-## Context Management Best Practices
-
-### 1. Use /handoff for Clean Breaks
-```
-# Before stopping mid-feature
-/handoff
-
-# Next session
+# Start new conversation
 > HANDOFF.md
 ```
 
-### 2. Use /half-clone for Long Sessions
-```
-# When context is filling up but recent work is valuable
-/half-clone
-```
+### Built-in Commands
 
-### 3. Use /clone for Experimentation
-```
-# Before trying risky approach
-/clone
-# Then try the risky thing
-```
+Claude Code also provides built-in commands:
 
-### 4. Use /learn After Problem Solving
-```
-# After solving non-trivial issue
-/learn
-```
+| Built-in | Purpose |
+|----------|---------|
+| `/compact` | Summarize and free context |
 
-### 5. Monitor Context Usage
-- Watch context bar in Claude Code
-- Plan compaction at phase transitions
-- Don't wait for auto-compact
+**Tip:** Use `/compact` at natural break points (after exploration, before implementation) rather than waiting for auto-compact.
