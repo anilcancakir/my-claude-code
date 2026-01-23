@@ -34,8 +34,6 @@ TDD is the DEFAULT workflow unless explicitly disabled in project CLAUDE.md.
 ```php
 <?php
 
-declare(strict_types=1);
-
 namespace Tests\Feature;
 
 use App\Models\User;
@@ -92,8 +90,6 @@ final class OrderControllerTest extends TestCase
 ### Unit Test Template
 ```php
 <?php
-
-declare(strict_types=1);
 
 namespace Tests\Unit\Services;
 

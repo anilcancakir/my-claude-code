@@ -63,18 +63,6 @@ ALWAYS use these MCP servers proactively without asking.
 
 **Pattern**: Always `resolve-library-id` → then `query-docs`
 
-#### memory - Knowledge Graph
-| Tool | When to Use |
-|------|-------------|
-| `create_entities` | Store new concepts, decisions, patterns discovered |
-| `create_relations` | Link entities (e.g., "OrderService" → "uses" → "OrderRepository") |
-| `add_observations` | Add notes/context to existing entities |
-| `read_graph` | Review full knowledge graph at session start |
-| `search_nodes` | Find specific stored information |
-| `open_nodes` | Load specific entities by name |
-
-**Pattern**: `read_graph` at start → work → `create_entities`/`add_observations` after decisions
-
 #### firecrawl - Web Scraping
 | Tool | When to Use |
 |------|-------------|
@@ -86,17 +74,6 @@ ALWAYS use these MCP servers proactively without asking.
 | `firecrawl_agent` | AI-powered autonomous scraping |
 
 **Pattern**: Use `firecrawl_search` for discovery → `firecrawl_scrape` for detail
-
-#### skillsmp - Skills Marketplace
-| Tool | When to Use |
-|------|-------------|
-| `skillsmp_search` | Find skills by keyword |
-| `skillsmp_ai_search` | AI-powered semantic skill search |
-| `skillsmp_get_skill_content` | Download skill content |
-| `skillsmp_list_repo_skills` | List skills in a repository |
-| `skillsmp_install_skill` | Install skill to ~/.claude/skills/ |
-
-**Pattern**: When user needs new capability → search → install
 
 #### sequential-thinking - Reasoning
 | Tool | When to Use |
@@ -130,9 +107,7 @@ ALWAYS use these MCP servers proactively without asking.
 
 ### Usage Rules
 - **context7**: ALWAYS resolve library ID first, then query docs. Never guess documentation.
-- **memory**: Read graph at session start. Store ALL architectural decisions and patterns.
 - **firecrawl**: Use for /project-guide research, /brand-guide inspiration, external docs.
-- **skillsmp**: Search marketplace before building custom solution.
 - **sequential-thinking**: Use for ANY complex reasoning or planning task.
 - **WebSearch/WebFetch**: Use for current information, package updates, security advisories.
 - **claude-in-chrome**: Use for interactive demos, form testing, visual verification.
@@ -149,26 +124,13 @@ ALWAYS activate relevant skills automatically based on context:
 | Laravel admin/Filament | laravel-packages |
 | Flutter app development | flutter-design, mobile-app-design-mastery |
 | UI/Design discussion | web-design-mastery, tailwindcss-design |
-| New project setup | project-initialization |
-| Context management | strategic-compact, continuous-learning |
+| Context management | strategic-compact |
 
 ### Skill Activation Rules
 - Read skill SKILL.md first to understand capabilities
 - Load skill references when deep knowledge needed
 - Multiple skills can be active simultaneously
 - Skills inform decisions, don't override user preferences
-
-## Modular Rules
-Detailed guidelines in `~/.claude/rules/`:
-| Rule | Contents |
-|------|----------|
-| security.md | OWASP + Laravel security |
-| coding-style.md | PHP 8.4+, Dart 3+, OOP, docs required |
-| testing.md | TDD default, 80% coverage |
-| git-workflow.md | Conventional commits, review required |
-| patterns.md | API response, Service-Repository |
-| auto-resources.md | MCP and Skill auto-activation |
-| model-selection.md | Task-based model selection (Haiku/Sonnet/Opus) |
 
 ## Available Agents
 | Agent | Purpose |
@@ -177,29 +139,6 @@ Detailed guidelines in `~/.claude/rules/`:
 | tdd-guide | Test-driven development workflow |
 | security-reviewer | OWASP + Laravel security audit |
 | doc-updater | API docs, PHPDoc/DartDoc generation |
-
-## Project Initialization Commands
-| Command | Purpose |
-|---------|---------|
-| /project-guide | Create PROJECT.md (project definition) |
-| /brand-guide | Create BRAND.md (brand guidelines) |
-| /claude-init | Create CLAUDE.md + project config |
-
-## Workflow Commands
-| Command | Purpose |
-|---------|---------|
-| /tdd | Test-driven development |
-| /plan | Implementation planning |
-| /security-review | Security audit |
-| /update-docs | Update API docs |
-
-## Context Management Commands
-| Command | Purpose |
-|---------|---------|
-| /clone | Clone conversation for branching (try different approach) |
-| /half-clone | Clone later half only (reduce context, keep recent work) |
-| /handoff | Create HANDOFF.md for session handoff to fresh agent |
-| /learn | Extract reusable patterns from session to skills/learned/ |
 
 ## CRITICAL: What NOT to Do
 - NEVER run dev/serve/build commands (user runs manually)

@@ -16,7 +16,6 @@ Controllers should ONLY handle HTTP concerns:
 ```php
 <?php
 
-declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
@@ -60,7 +59,6 @@ Services contain ALL business logic:
 ```php
 <?php
 
-declare(strict_types=1);
 
 namespace App\Services;
 
@@ -128,7 +126,6 @@ Repositories handle complex queries:
 ```php
 <?php
 
-declare(strict_types=1);
 
 namespace App\Repositories;
 
@@ -184,7 +181,6 @@ Models define structure and relationships:
 ```php
 <?php
 
-declare(strict_types=1);
 
 namespace App\Models;
 
@@ -279,7 +275,6 @@ final class Order extends Model
 ```php
 <?php
 
-declare(strict_types=1);
 
 namespace App\Http\Resources;
 

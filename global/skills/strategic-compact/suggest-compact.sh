@@ -28,7 +28,10 @@
 # - Plan has been finalized
 
 # Track tool call count (increment in a temp file)
-COUNTER_FILE="/tmp/claude-tool-count-$$"
+# Use date-based file for daily session tracking (resets at midnight)
+# Combined with working directory hash for project isolation
+PROJECT_HASH=$(echo "$PWD" | md5sum | cut -c1-8 2>/dev/null || echo "$PWD" | md5 | cut -c1-8)
+COUNTER_FILE="/tmp/claude-compact-${PROJECT_HASH}-$(date +%Y%m%d)"
 THRESHOLD=${COMPACT_THRESHOLD:-50}
 
 # Initialize or increment counter
