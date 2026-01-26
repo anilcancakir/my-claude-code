@@ -1,4 +1,4 @@
-# Everything My Claude Code
+# My Claude Code
 
 Production-grade Claude Code configuration reference. This guide documents plugins, MCP servers, skills, tools, and optimizations for AI-assisted development workflows.
 
