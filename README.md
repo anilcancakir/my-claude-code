@@ -1,3 +1,5 @@
+
+
 # My Claude Code
 
 Production-grade Claude Code configuration reference. This guide documents plugins, MCP servers, skills, tools, and optimizations for AI-assisted development workflows.
@@ -499,7 +501,7 @@ claude -f --local # Combined
 ## Repository Structure
 
 ```
-everything-my-claude-code/
+my-claude-code/
 ├── README.md                      # This configuration guide
 └── skills/                        # Reference skill documentation
     ├── laravel-api-architect/     # API patterns
